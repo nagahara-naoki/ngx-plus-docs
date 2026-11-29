@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#261530" />
+    <title>Design system · ngx-plus</title>
+    <link rel="stylesheet" href="./assets/reference/tokens.css" />
+    <link rel="stylesheet" href="./assets/reference/site.css" />
+    <script defer src="./assets/reference/atlas.js"></script>
+    <script defer src="./assets/reference/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="./index.html" aria-label="ngx-plus documentation"
+          ><img src="./assets/ngx-plus-logo.png" alt="ngx-plus" width="116" height="38" /></a
+        ><span class="brand-divider"></span><span class="docs-label">Docs</span>
+        <nav aria-label="Site">
+          <a href="./index.html">API reference</a
+          ><a href="./design-system.html" aria-current="page">Design system</a
+          ><a class="gh" href="https://github.com/nagahara-naoki/ngx-plus"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <button type="button" class="browse" aria-expanded="false" aria-controls="side-panel">
+          Design system navigation <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div id="side-panel">
+          <p class="side-title">Design system</p>
+          <nav aria-label="Foundations">
+            <section class="nav-group">
+              <h3>Foundations</h3>
+              <ul>
+                <li><a href="#color">Color</a></li>
+                <li><a href="#type">Typography</a></li>
+                <li><a href="#layout">Spacing &amp; layout</a></li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>Patterns</h3>
+              <ul>
+                <li><a href="#components">Components &amp; states</a></li>
+                <li><a href="#authoring">Writing an example</a></li>
+              </ul>
+            </section>
+          </nav>
+        </div>
+      </aside>
+      <main id="content">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="hero-meta"><span></span>Documentation design</p>
+            <h1>Design system</h1>
+            <p>Foundations and interaction patterns for the ngx-plus API documentation.</p>
+          </div>
+          <canvas class="atlas" width="500" height="260" aria-hidden="true"></canvas>
+        </header>
+        <div class="system-body">
+          <section class="foundation" id="color">
+            <p class="kicker">Foundations</p>
+            <h2>Color</h2>
+            <p>
+              Plum ink and warm whites keep long examples readable. Berry marks the current API and
+              its primary action.
+            </p>
+            <ul class="swatches">
+              <li>
+                <div class="chip-color" style="--sample: #211c29"></div>
+                <div class="swatch-copy">
+                  <strong>Ink</strong><code>#211C29</code><small>Headings and body text</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #942354"></div>
+                <div class="swatch-copy">
+                  <strong>Accent</strong><code>#942354</code
+                  ><small>Links and primary actions</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #faecf3"></div>
+                <div class="swatch-copy">
+                  <strong>Selected</strong><code>#FAECF3</code
+                  ><small>Current API and focus context</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #fbfafc"></div>
+                <div class="swatch-copy">
+                  <strong>Canvas</strong><code>#FBFAFC</code><small>Page background</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #e1dde4"></div>
+                <div class="swatch-copy">
+                  <strong>Outline</strong><code>#E1DDE4</code><small>Grouping and separators</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #211b29"></div>
+                <div class="swatch-copy">
+                  <strong>Code</strong><code>#211B29</code><small>Source code panels</small>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="foundation" id="type">
+            <h2>Typography</h2>
+            <p>
+              Inter carries navigation and explanations. Geist Mono preserves the shape of
+              identifiers, paths, and code.
+            </p>
+            <div class="specimen">
+              <div>
+                <span>Display · Inter · 56–64 px</span
+                ><strong class="type-display">API reference</strong>
+              </div>
+              <div>
+                <span>Heading · Inter · 32–40 px</span
+                ><strong class="type-heading">Reading server data</strong>
+              </div>
+              <div>
+                <span>Code · Geist Mono · 13 px</span
+                ><code>readonly orders = ngxQuery(&#123; … &#125;);</code>
+              </div>
+            </div>
+          </section>
+          <section class="foundation" id="layout">
+            <h2>Spacing &amp; layout</h2>
+            <p>
+              Use 4 px for related details, 12–16 px inside controls, 24 px between panels, and
+              32–48 px between sections.
+            </p>
+            <div class="space-scale">
+              <div><i style="width: 4px"></i><code>4 px</code></div>
+              <div><i style="width: 8px"></i><code>8 px</code></div>
+              <div><i style="width: 12px"></i><code>12 px</code></div>
+              <div><i style="width: 16px"></i><code>16 px</code></div>
+              <div><i style="width: 24px"></i><code>24 px</code></div>
+              <div><i style="width: 32px"></i><code>32 px</code></div>
+              <div><i style="width: 48px"></i><code>48 px</code></div>
+            </div>
+            <p>
+              The desktop sidebar stays in reach. At 760 px it becomes a disclosure above the
+              reference. Code panes scroll horizontally for long lines.
+            </p>
+          </section>
+          <section class="foundation" id="components">
+            <p class="kicker">Patterns</p>
+            <h2>Components &amp; states</h2>
+            <p>
+              Keep code beside its behavior. Give each state a written label and keep the control in
+              place as the example advances.
+            </p>
+            <div class="sample-controls">
+              <button type="button" class="primary sample-run" hidden>
+                Run example <span aria-hidden="true">→</span></button
+              ><span class="status" role="status">Ready</span>
+            </div>
+            <p>
+              API selection uses a tinted row, a left marker, and <code>aria-current</code>.
+              Keyboard focus uses a visible outline. Copy reports success or offers manual selection
+              when clipboard access fails.
+            </p>
+          </section>
+          <section class="foundation" id="authoring">
+            <h2>Writing an example</h2>
+            <ol class="author-list">
+              <li>
+                <strong>Name the task.</strong> Describe what the developer can do in one or two
+                sentences.
+              </li>
+              <li>
+                <strong>Show the import.</strong> Use the exported name, real import path and a
+                short example from a component or configuration file.
+              </li>
+              <li>
+                <strong>Explain the observable result.</strong> Label modeled walkthroughs and link
+                the implementation and executable test.
+              </li>
+            </ol>
+            <a class="text-link" href="./index.html#ngxQuery">Open the ngxQuery example →</a>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <span>ngx-plus</span> <a href="./index.html">API reference</a>
+      <a href="./design-system.html">Design system</a>
+    </footer>
+  </body>
+</html>

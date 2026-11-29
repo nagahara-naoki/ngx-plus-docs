@@ -1,0 +1,43 @@
+@font-face {
+  font-family: Inter;
+  src: url('./inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./geistmono-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --font: Inter, system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --ink: #211c29;
+  --muted: #625b6b;
+  --accent: #942354;
+  --accent-hover: #74153e;
+  --selected: #faecf3;
+  --canvas: #fbfafc;
+  --surface: #fff;
+  --line: #e1dde4;
+  --control-line: #837a8c;
+  --focus: #8b3683;
+  --code-bg: #211b29;
+  --code-text: #e8e2ed;
+  --success: #236052;
+  --success-bg: #e4f4ed;
+  --pending: #82510e;
+  --pending-bg: #fff0d6;
+  --radius: 12px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+}

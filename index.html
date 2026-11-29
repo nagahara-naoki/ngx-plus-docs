@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#261530" />
+    <title>API reference · ngx-plus</title>
+    <link rel="stylesheet" href="./assets/reference/tokens.css" />
+    <link rel="stylesheet" href="./assets/reference/site.css" />
+    <script defer src="./assets/reference/atlas.js"></script>
+    <script defer src="./assets/reference/site.js"></script>
+    <script defer src="./assets/reference/template-config-demo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="./index.html" aria-label="ngx-plus documentation"
+          ><img src="./assets/ngx-plus-logo.png" alt="ngx-plus" width="116" height="38" /></a
+        ><span class="brand-divider"></span><span class="docs-label">Docs</span>
+        <nav aria-label="Site">
+          <a href="./index.html" aria-current="page">API reference</a
+          ><a href="./design-system.html">Design system</a
+          ><a class="gh" href="https://github.com/nagahara-naoki/ngx-plus"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <button type="button" class="browse" aria-expanded="false" aria-controls="side-panel">
+          Browse APIs <span class="current-api" aria-hidden="true"></span
+          ><span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div id="side-panel">
+          <p class="side-title">API library <span>11</span></p>
+          <label class="filter" hidden
+            ><i aria-hidden="true"></i
+            ><input type="search" aria-label="Filter APIs" placeholder="Filter APIs" /><kbd
+              >/</kbd
+            ></label
+          >
+          <nav aria-label="API library">
+            <section class="nav-group">
+              <h3>Data access</h3>
+              <ul>
+                <li>
+                  <a href="#ngxQuery" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxQuery</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxInfiniteQuery" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxInfiniteQuery</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>Editing</h3>
+              <ul>
+                <li>
+                  <a href="#ngxMutation" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxMutation</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxDraft" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxDraft</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxAction" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>[ngxAction]</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>Navigation</h3>
+              <ul>
+                <li>
+                  <a href="#ngxListReturn" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxListReturn</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>Authentication</h3>
+              <ul>
+                <li>
+                  <a href="#provideNgxReauth" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>provideNgxReauth</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxReauthInterceptor" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxReauthInterceptor</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxReauth" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxReauth</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>Configuration</h3>
+              <ul>
+                <li>
+                  <a href="#provideNgxPlus" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>provideNgxPlus</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxTemplateImports" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxTemplateImports</a
+                  >
+                </li>
+              </ul>
+            </section>
+          </nav>
+          <p class="empty" hidden>No matching APIs.</p>
+        </div>
+      </aside>
+      <main id="content">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="hero-meta"><span></span>Angular toolkit</p>
+            <h1>API reference</h1>
+            <p>
+              Explore Angular hooks, directives, and providers with code examples and step-by-step
+              behavior.
+            </p>
+          </div>
+          <canvas class="atlas" width="500" height="260" aria-hidden="true"></canvas>
+        </header>
+        <div class="reference-body">
+          <article class="api-entry" id="ngxQuery" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Data access</p>
+              <h2>ngxQuery</h2>
+              <p class="intro">
+                Read server data as Angular signals. Keep the last confirmed value on screen while a
+                refresh is pending.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>orders.component.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxQuery"
+                ><code>import { ngxQuery } from &#x27;ngx-plus&#x27;;
+
+// Component field · api is an injected order service
+readonly orders = ngxQuery({
+  request: () =&gt; this.api.list(),
+});</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps" data-trace="query">
+                  <li data-value="undefined" data-requests="1">
+                    <strong>loading</strong
+                    ><span>The first read starts when Angular creates the query.</span>
+                  </li>
+                  <li data-value='[{"id":42}]' data-requests="1">
+                    <strong>success</strong
+                    ><span>The response becomes available through orders.value().</span>
+                  </li>
+                  <li data-value='[{"id":42}]' data-requests="2">
+                    <strong>refreshing</strong
+                    ><span
+                      >Calling orders.reload() keeps the list visible while reading again.</span
+                    >
+                  </li>
+                  <li data-value='[{"id":42},{"id":43}]' data-requests="2">
+                    <strong>success</strong
+                    ><span>A successful refresh publishes the new list.</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/query/ngx-query.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/query-refresh.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxInfiniteQuery" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Data access</p>
+              <h2>ngxInfiniteQuery</h2>
+              <p class="intro">
+                Load a list one cursor at a time. Earlier pages stay visible if the next page fails.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>feed.component.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxInfiniteQuery"
+                ><code>import { ngxInfiniteQuery } from &#x27;ngx-plus/query&#x27;;
+
+readonly feed = ngxInfiniteQuery({
+  initialPageParam: null as string | null,
+  request: (_, cursor) =&gt; this.api.page(cursor),
+  getNextPageParam: page =&gt; page.nextCursor,
+});</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus/query</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>First page</strong
+                    ><span>The initial read starts with a null cursor.</span>
+                  </li>
+                  <li>
+                    <strong>Next page</strong
+                    ><span>fetchNextPage() requests the cursor from the last page.</span>
+                  </li>
+                  <li>
+                    <strong>Retry</strong
+                    ><span
+                      >After a failure the same cursor can be retried. Accepted pages stay
+                      visible.</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/query/ngx-infinite-query.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/infinite-query.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxMutation" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Editing</p>
+              <h2>ngxMutation</h2>
+              <p class="intro">
+                Track a write independently from the reads it refreshes. Use a target to suppress a
+                second submission for the same record.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>order-editor.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxMutation"
+                ><code>import { ngxMutation } from &#x27;ngx-plus&#x27;;
+
+readonly save = ngxMutation({
+  target: (order: Order) =&gt; order.id,
+  request: order =&gt; this.api.update(order),
+});</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Submit</strong
+                    ><span>execute(order) starts a write for the order ID.</span>
+                  </li>
+                  <li>
+                    <strong>Repeat click</strong
+                    ><span>A second execution for the busy target is skipped.</span>
+                  </li>
+                  <li>
+                    <strong>Confirmed</strong
+                    ><span
+                      >The accepted write resolves once. Any configured refresh has a separate
+                      result.</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/mutation.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/mutation-targets.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxDraft" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Editing</p>
+              <h2>ngxDraft</h2>
+              <p class="intro">
+                Keep the form value and its saved baseline together. Autosave preserves edits made
+                while the previous save is in flight.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>order-form.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxDraft"
+                ><code>import { ngxDraft } from &#x27;ngx-plus&#x27;;
+
+readonly draft = ngxDraft({
+  initial: { note: &#x27;&#x27; },
+  autoSave: true,
+  mutation: { request: value =&gt; this.api.save(value) },
+});</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Edit A</strong
+                    ><span>Changing the note schedules a save after the debounce.</span>
+                  </li>
+                  <li>
+                    <strong>Save A</strong
+                    ><span>The save captures A. The user can still type B.</span>
+                  </li>
+                  <li>
+                    <strong>Accept A</strong
+                    ><span>The confirmed baseline becomes A and the current input stays B.</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/draft/editor.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/draft-autosave.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxAction" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Editing</p>
+              <h2>[ngxAction]</h2>
+              <p class="intro">
+                Bind a button to an asynchronous action. Its busy state follows the write initiated
+                by that button.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">&lt;&gt;</b>order-form.html</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxAction"
+                ><code>&lt;!-- Import NgxAction in the standalone component. --&gt;
+&lt;button type=&quot;button&quot; [ngxAction]=&quot;draft.save&quot;&gt;
+  Save order
+&lt;/button&gt;</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus/actions</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Click</strong
+                    ><span>The directive calls draft.save and sets aria-busy on the button.</span>
+                  </li>
+                  <li>
+                    <strong>Pending</strong
+                    ><span>A repeat click on the same button is ignored.</span>
+                  </li>
+                  <li>
+                    <strong>Settled</strong
+                    ><span
+                      >The busy state clears when the write settles, even if list synchronization
+                      continues.</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/ngx-action.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/action-button.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxListReturn" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Navigation</p>
+              <h2>ngxListReturn</h2>
+              <p class="intro">
+                Return from a detail route to the originating list entry and focus its row action. A
+                direct visit uses the configured fallback.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>order-detail.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxListReturn"
+                ><code>import { ngxListReturn } from &#x27;ngx-plus/router&#x27;;
+
+readonly list = ngxListReturn({
+  scope: this.shop,
+  fallback: &#x27;/orders&#x27;,
+});
+
+// In the detail template: (click)=&quot;list.back()&quot;</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus/router</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Open row</strong
+                    ><span
+                      >The list passes list.from(id, action) through Router navigation info.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Return</strong
+                    ><span>The detail calls back() to restore the previous list entry.</span>
+                  </li>
+                  <li>
+                    <strong>Focus</strong
+                    ><span
+                      >After rendering, focus returns to the row action or a surviving
+                      fallback.</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/router/ngx-list-return.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/list-return.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="provideNgxReauth" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Authentication</p>
+              <h2>provideNgxReauth</h2>
+              <p class="intro">
+                Connect an existing authentication adapter and specify which API URLs are protected.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>app.config.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for provideNgxReauth"
+                ><code>import { provideNgxReauth } from &#x27;ngx-plus/auth&#x27;;
+
+// Inside the application providers array
+provideNgxReauth(() =&gt; ({
+  adapter: inject(SessionAdapter),
+  protectedApi: [{ origin: apiOrigin, pathPrefix: &#x27;/orders&#x27; }],
+}));</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus/auth</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Configure</strong
+                    ><span>Register the adapter and its protected origins and paths.</span>
+                  </li>
+                  <li>
+                    <strong>Challenge</strong
+                    ><span>A matching expired request asks the adapter to renew the session.</span>
+                  </li>
+                  <li>
+                    <strong>Renew</strong
+                    ><span>Concurrent challenges for the same session share one renewal.</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/write-reauth.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxReauthInterceptor" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Authentication</p>
+              <h2>ngxReauthInterceptor</h2>
+              <p class="intro">
+                Handle an expiry challenge on a protected request. A qualifying read can replay once
+                after renewal.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>app.config.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxReauthInterceptor"
+                ><code>import { ngxReauthInterceptor } from &#x27;ngx-plus/auth&#x27;;
+
+provideHttpClient(withInterceptors([
+  ngxReauthInterceptor,
+  credentialsInterceptor,
+  ngxReauthInterceptor.beforeSend,
+]));</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus/auth</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>GET</strong
+                    ><span>The configured credentials interceptor adds the credential.</span>
+                  </li>
+                  <li>
+                    <strong>401</strong><span>A qualifying expiry challenge triggers renewal.</span>
+                  </li>
+                  <li>
+                    <strong>Replay</strong
+                    ><span>The protected read is sent once with the renewed credential.</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/write-reauth.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxReauth" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Authentication</p>
+              <h2>ngxReauth</h2>
+              <p class="intro">
+                Read the current renewal state in a component and start an interactive sign-in when
+                the session requires it.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>session-panel.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxReauth"
+                ><code>import { ngxReauth } from &#x27;ngx-plus/auth&#x27;;
+
+readonly auth = ngxReauth();
+
+signIn() {
+  return this.auth.signIn();
+}</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus/auth</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Observe</strong
+                    ><span>Read auth.state() from the configured injector.</span>
+                  </li>
+                  <li>
+                    <strong>Login required</strong
+                    ><span>An expired session can require interactive sign-in.</span>
+                  </li>
+                  <li>
+                    <strong>Sign in</strong
+                    ><span>Call signIn() to invoke the application adapter.</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/write-reauth.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="provideNgxPlus" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Configuration</p>
+              <h2>provideNgxPlus</h2>
+              <p class="intro">
+                Configure optional defaults for library operations within an Angular injector. A
+                query scheduler can limit concurrent transports.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>app.config.ts</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for provideNgxPlus"
+                ><code>import { provideNgxPlus } from &#x27;ngx-plus&#x27;;
+
+provideNgxPlus({
+  queryScheduling: { maxConcurrent: 2 },
+});</code></pre>
+                <div class="code-foot"><span>Import path</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Configure</strong
+                    ><span>The injector supplies a scheduler with two transport slots.</span>
+                  </li>
+                  <li>
+                    <strong>Queue</strong
+                    ><span>A third read waits while both slots are occupied.</span>
+                  </li>
+                  <li>
+                    <strong>Admit</strong
+                    ><span>When one read settles, the scheduler can admit the next read.</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/config/provide-ngx-plus.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/query-scheduling.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxTemplateImports" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">Configuration</p>
+              <h2>ngxTemplateImports</h2>
+              <p class="intro">
+                Expose scoped constants and standalone parts to Angular templates from the compiler
+                configuration.
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="Example code">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">JS</b>template-imports.config.mjs</span
+                  ><button type="button" class="copy" hidden>Copy</button>
+                </div>
+                <pre
+                  tabindex="0"
+                  aria-label="Code for ngxTemplateImports"
+                ><code>import { ngxTemplateImports } from &#x27;@ngx-plus-internal/template-constants&#x27;;
+
+export default ngxTemplateImports({
+  constants: {
+    features: [{
+      templates: &#x27;orders/**/*.html&#x27;,
+      constants: &#x27;orders/*.constants.ts&#x27;,
+    }],
+  },
+});</code></pre>
+                <div class="code-foot">
+                  <span>Import path</span><code>@ngx-plus-internal/template-constants</code>
+                </div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> Behavior walkthrough</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Configure</strong
+                    ><span>Declare which templates and constant files belong to the feature.</span>
+                  </li>
+                  <li>
+                    <strong>Resolve</strong
+                    ><span>The compiler matches the visible names for each template.</span>
+                  </li>
+                  <li>
+                    <strong>Use</strong
+                    ><span
+                      >An order template reads the constant directly. Ambiguous names produce a
+                      diagnostic.</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <form class="config-demo" hidden>
+              <h3>Try the configuration helper</h3>
+              <p>
+                Choose the scopes to pass to <code>ngxTemplateImports()</code>. This runs the
+                configuration function locally.
+              </p>
+              <label><input type="checkbox" name="constants" checked /> Constants</label>
+              <label><input type="checkbox" name="standalone" /> Standalone parts</label>
+              <button class="primary" type="submit">Check configuration</button>
+              <output aria-live="polite"></output>
+            </form>
+            <div class="entry-links">
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/template-imports/ngx-template-imports.ts"
+                >Implementation ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/template-imports/compile-template-constants.test.mjs"
+                >Behavior test ↗</a
+              >
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <span>ngx-plus</span> <a href="./index.html">API reference</a>
+      <a href="./design-system.html">Design system</a>
+    </footer>
+    <template id="walkthrough">
+      <div class="player">
+        <div role="status" aria-atomic="true">
+          <div class="player-top">
+            <span class="status">Ready</span><span class="step-counter"></span>
+          </div>
+          <p class="state-message"></p>
+          <dl class="query-signals" hidden>
+            <dt>orders.value()</dt>
+            <dd class="trace-value"></dd>
+            <dt>Requests</dt>
+            <dd class="trace-count"></dd>
+          </dl>
+        </div>
+        <div class="player-foot">
+          <button type="button" class="primary">
+            Run example <span aria-hidden="true">→</span></button
+          ><span class="mini">Simulated steps</span>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
