@@ -978,3 +978,279 @@ footer span {
   color: var(--accent);
   font: 12px var(--mono);
 }
+
+.language-link {
+  font-family: var(--font);
+  white-space: nowrap;
+}
+:lang(ja) {
+  --font: Inter, system-ui, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+html:lang(ja) .hero h1 {
+  font-size: clamp(30px, 3.7vw, 58px);
+  letter-spacing: -0.045em;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.api-guide {
+  margin-block: var(--s8);
+  max-width: 88ch;
+  color: var(--ink);
+}
+.api-guide h3 {
+  font-size: 1.17rem;
+  margin: 1.6em 0 0.4em;
+  letter-spacing: -0.023em;
+}
+.api-guide p,
+.api-contract dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.api-contract {
+  margin: var(--s3) 0 var(--s6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.api-contract > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 32%) 1fr;
+  align-items: baseline;
+  gap: var(--s4);
+  padding: var(--s3) var(--s4);
+}
+.api-contract > div + div {
+  border-top: 1px solid var(--line);
+}
+.api-contract dt {
+  overflow-wrap: anywhere;
+  color: var(--accent-hover);
+  font-size: 0.84rem;
+}
+.field-note {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--selected);
+  border-radius: 0 8px 8px 0;
+  padding: var(--s4) var(--s6);
+}
+.field-note h3 {
+  margin: 0 0 var(--s1);
+  font-size: 0.96rem;
+}
+.api-guide .related-api {
+  margin-top: var(--s4);
+}
+.related-api a {
+  margin-inline-start: var(--s2);
+  font: 550 0.86rem var(--mono);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.step-map {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: var(--s4);
+}
+.step-map::before,
+.step-map::after {
+  content: '';
+  position: absolute;
+  inset-inline: calc(50% / var(--step-count));
+  top: 50%;
+  height: 2px;
+  background-color: var(--line);
+  pointer-events: none;
+}
+.step-map::after {
+  background-color: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+.step-point {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  z-index: 1;
+  padding-block: 5px;
+  background: transparent;
+  border: 0;
+  font: 560 12px var(--mono);
+  color: var(--muted);
+  min-height: 36px;
+}
+.step-point::after {
+  content: '';
+  position: absolute;
+  height: 30px;
+  width: 30px;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+.step-point.passed::after,
+.step-point:hover::after {
+  background: var(--selected);
+  border-color: var(--accent);
+}
+.step-point[aria-current] {
+  color: white;
+}
+.step-point[aria-current]::after {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--selected);
+}
+.play-steps {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--control-line);
+  border-radius: 7px;
+  font: 600 13px var(--font);
+  min-height: 40px;
+  padding: 6px 12px;
+}
+.play-steps:hover {
+  background: var(--selected);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step-map::after {
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .atlas {
+    animation: atlas-arrive 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .enhanced .api-entry:not([hidden]) .entry-heading {
+    animation: state-in 240ms ease-out both;
+  }
+  .step-point[aria-current]::after {
+    animation: step-arrive 280ms ease-out;
+  }
+  .primary,
+  .play-steps {
+    transition: transform 150ms ease-out;
+  }
+}
+@keyframes atlas-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-4deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes state-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes step-arrive {
+  from {
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@media (max-width: 680px) {
+  .api-contract > div {
+    grid-template-columns: 1fr;
+    gap: var(--s1);
+  }
+}
+@media (max-width: 540px) {
+  .top nav .gh {
+    display: none;
+  }
+  html:lang(ja) .top nav {
+    gap: 9px;
+  }
+  html:lang(ja) .brand img {
+    width: 68px;
+    object-fit: contain;
+  }
+  html:lang(ja) .top nav a {
+    font-size: 11px;
+  }
+}
+
+.entry-links small {
+  align-self: center;
+  font-size: inherit;
+}
+.enhanced .article-language {
+  display: none;
+}
+
+.top .short-label {
+  display: none;
+}
+@media (max-width: 440px) {
+  .top .short-label {
+    display: inline;
+  }
+  .top .full-label {
+    display: none;
+  }
+  html:lang(ja) .top nav {
+    gap: 12px;
+  }
+  html:lang(ja) .top nav a {
+    font-size: 12px;
+  }
+  html:lang(ja) .brand img {
+    width: 82px;
+  }
+  html:lang(ja) .hero-copy {
+    width: 100%;
+  }
+  html:lang(ja) .hero h1 {
+    font-size: clamp(26px, 7.6vw, 33px);
+  }
+  html:lang(ja) .hero-copy > p:last-child {
+    max-width: 76%;
+  }
+  html:lang(ja) .atlas {
+    top: auto;
+    bottom: 0;
+    height: 65%;
+  }
+}
+
+.recipe {
+  margin-top: var(--s4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.recipe summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: var(--s3) var(--s4);
+  color: var(--accent-hover);
+}
+.recipe pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 0 0 var(--radius) var(--radius);
+}

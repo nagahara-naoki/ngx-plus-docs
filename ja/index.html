@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#261530" />
+    <link rel="alternate" hreflang="en" href="../index.html" />
+    <title>APIリファレンス · ngx-plus</title>
+    <link rel="stylesheet" href="../assets/reference/tokens.css" />
+    <link rel="stylesheet" href="../assets/reference/site.css" />
+    <script defer src="../assets/reference/atlas.js"></script>
+    <script defer src="../assets/reference/site.js"></script>
+    <script defer src="../assets/reference/template-config-demo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">本文へ移動</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="./index.html" aria-label="ngx-plus ドキュメント"
+          ><img src="../assets/ngx-plus-logo.png" alt="ngx-plus" width="116" height="38" /></a
+        ><span class="brand-divider"></span><span class="docs-label">ドキュメント</span>
+        <nav aria-label="サイト">
+          <a href="./index.html" aria-current="page" aria-label="APIリファレンス"
+            ><span class="full-label">APIリファレンス</span
+            ><span class="short-label">API一覧</span></a
+          ><a href="./design-system.html" aria-label="デザインシステム"
+            ><span class="full-label">デザインシステム</span
+            ><span class="short-label">デザイン</span></a
+          ><a class="language-link" lang="en" hreflang="en" href="../index.html">English</a
+          ><a class="gh" href="https://github.com/nagahara-naoki/ngx-plus"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <button type="button" class="browse" aria-expanded="false" aria-controls="side-panel">
+          APIを選ぶ <span class="current-api" aria-hidden="true"></span
+          ><span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div id="side-panel">
+          <p class="side-title">API一覧 <span>11</span></p>
+          <label class="filter" hidden
+            ><i aria-hidden="true"></i
+            ><input type="search" aria-label="APIを検索" placeholder="APIを検索" /><kbd
+              >/</kbd
+            ></label
+          >
+          <nav aria-label="API一覧">
+            <section class="nav-group">
+              <h3>データ取得</h3>
+              <ul>
+                <li>
+                  <a href="#ngxQuery" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxQuery</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxInfiniteQuery" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxInfiniteQuery</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>編集と保存</h3>
+              <ul>
+                <li>
+                  <a href="#ngxMutation" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxMutation</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxDraft" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxDraft</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxAction" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>[ngxAction]</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>ナビゲーション</h3>
+              <ul>
+                <li>
+                  <a href="#ngxListReturn" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxListReturn</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>認証</h3>
+              <ul>
+                <li>
+                  <a href="#provideNgxReauth" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>provideNgxReauth</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxReauthInterceptor" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxReauthInterceptor</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxReauth" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxReauth</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>設定</h3>
+              <ul>
+                <li>
+                  <a href="#provideNgxPlus" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>provideNgxPlus</a
+                  >
+                </li>
+                <li>
+                  <a href="#ngxTemplateImports" class="api-link"
+                    ><span aria-hidden="true" class="fn">ƒ</span>ngxTemplateImports</a
+                  >
+                </li>
+              </ul>
+            </section>
+          </nav>
+          <p class="empty" hidden>一致するAPIがありません。</p>
+        </div>
+      </aside>
+      <main id="content">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="hero-meta"><span></span>Angular ツールキット</p>
+            <h1>APIリファレンス</h1>
+            <p>
+              注文一覧の取得、編集内容の保存、再認証。Angular のコードと操作できる例で、それぞれの
+              API の使いどころを確かめられます。
+            </p>
+          </div>
+          <canvas class="atlas" width="500" height="260" aria-hidden="true"></canvas>
+        </header>
+        <div class="reference-body">
+          <article class="api-entry" id="ngxQuery" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">データ取得</p>
+              <h2>ngxQuery</h2>
+              <p class="intro">
+                サーバーから取得した値を Angular
+                のシグナルとして読み取ります。再取得中も、直前に取得できた値を表示できます。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>orders.component.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxQuery のコード例"
+                ><code>import { ngxQuery } from &#x27;ngx-plus&#x27;;
+
+// Component field · api is an injected order service
+readonly orders = ngxQuery({
+  request: () =&gt; this.api.list(),
+});</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps" data-trace="query">
+                  <li data-value="undefined" data-requests="1">
+                    <strong>loading</strong
+                    ><span>Angular がクエリを作成すると、最初のリクエストが始まります。</span>
+                  </li>
+                  <li data-value='[{"id":42}]' data-requests="1">
+                    <strong>success</strong
+                    ><span>取得した注文を orders.value() で読めるようになります。</span>
+                  </li>
+                  <li data-value='[{"id":42}]' data-requests="2">
+                    <strong>refreshing</strong
+                    ><span
+                      >orders.reload() を呼ぶと再取得が始まります。注文42は画面に残ります。</span
+                    >
+                  </li>
+                  <li data-value='[{"id":42},{"id":43}]' data-requests="2">
+                    <strong>success</strong
+                    ><span
+                      >再取得が完了しました。注文42に加えて、新着の注文43も一覧に表示されます。</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                注文一覧では、初回の読み込みと、表示中の一覧の更新を区別できます。最初だけスケルトンを出し、更新中は行を残したまま小さなインジケーターを表示します。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>request</code></dt>
+                  <dd>
+                    注文サービスから Promise または Observable を返します。fetch
+                    を使う場合はコールバックが受け取る AbortSignal を渡すと、通信も中断できます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>value() / status()</code></dt>
+                  <dd>
+                    テンプレートで両方のシグナルを読みます。初回の値は undefined です。refreshing
+                    の間は、同じ検索条件で前回取得した一覧を表示できます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>reload() / refreshError()</code></dt>
+                  <dd>
+                    更新ボタンで再取得します。失敗したら前回の一覧を残し、一覧の横に再試行ボタンを表示できます。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  初回取得の失敗は error()、取得済みの一覧を更新したときの失敗は refreshError()
+                  で確認します。「注文を読み込めません」と「最新の情報に更新できませんでした」を使い分けると、注文が消えたように見えません。
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>更新中も注文一覧を表示する</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="更新中も注文一覧を表示する"
+                ><code>@if (orders.isInitialLoading()) {
+  &lt;p&gt;Loading orders…&lt;/p&gt;
+}
+@for (order of orders.value() ?? []; track order.id) {
+  &lt;p&gt;Order {{ order.id }}&lt;/p&gt;
+}
+@if (orders.refreshError()) {
+  &lt;button type=&quot;button&quot; (click)=&quot;orders.reload()&quot;&gt;Retry refresh&lt;/button&gt;
+}</code></pre>
+              </details>
+              <p class="related-api">
+                関連するAPI <a href="#ngxInfiniteQuery">ngxInfiniteQuery →</a>
+              </p>
+            </section>
+            <div class="entry-links">
+              <a class="article-language" lang="en" hreflang="en" href="../index.html#ngxQuery"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/query/ngx-query.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/query-refresh.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxInfiniteQuery" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">データ取得</p>
+              <h2>ngxInfiniteQuery</h2>
+              <p class="intro">
+                カーソルを使って一覧を1ページずつ読み込みます。次のページの取得に失敗しても、それまでの行は画面に残ります。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>feed.component.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxInfiniteQuery のコード例"
+                ><code>import { ngxInfiniteQuery } from &#x27;ngx-plus/query&#x27;;
+
+readonly feed = ngxInfiniteQuery({
+  initialPageParam: null as string | null,
+  request: (_, cursor) =&gt; this.api.page(cursor),
+  getNextPageParam: page =&gt; page.nextCursor,
+});</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus/query</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>最初のページ</strong
+                    ><span>最初のページはカーソルを null にして取得します。</span>
+                  </li>
+                  <li>
+                    <strong>次のページ</strong
+                    ><span
+                      >fetchNextPage() は直前のページに含まれるカーソルで続きを取得します。</span
+                    >
+                  </li>
+                  <li>
+                    <strong>再試行</strong
+                    ><span
+                      >失敗したカーソルから再試行できます。それまでに取得したページはそのまま読めます。</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                「もっと見る」で注文履歴を追加するときに使います。次のページを待つ間も、すでに読み込んだ履歴をスクロールできます。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>initialPageParam / request</code></dt>
+                  <dd>
+                    最初のカーソルを指定します。request は検索条件、取得するカーソル、AbortSignal
+                    を含むコンテキストを受け取ります。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>getNextPageParam</code></dt>
+                  <dd>
+                    レスポンスから次のカーソルを返します。末尾では null または undefined
+                    を返します。「もっと見る」の表示は hasNextPage() で判断できます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>pages() / maxPages</code></dt>
+                  <dd>
+                    取得に成功したページを順番に読み出せます。メモリに保持するページ数を maxPages
+                    で制限すると、追加が成功した時点で古いページから外れます。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  次のページで失敗したら、取得済みの行の下にエラーを表示します。fetchNextPage()
+                  で同じカーソルを再試行できます。取得中にもう一度押しても通信は1回です。
+                </p>
+              </aside>
+              <p class="related-api">関連するAPI <a href="#ngxQuery">ngxQuery →</a></p>
+            </section>
+            <div class="entry-links">
+              <a
+                class="article-language"
+                lang="en"
+                hreflang="en"
+                href="../index.html#ngxInfiniteQuery"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/query/ngx-infinite-query.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/infinite-query.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxMutation" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">編集と保存</p>
+              <h2>ngxMutation</h2>
+              <p class="intro">
+                書き込みと、それに続くデータの再取得を個別に追跡します。target
+                で注文を識別すると、保存中の二重送信を防げます。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>order-editor.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxMutation のコード例"
+                ><code>import { ngxMutation } from &#x27;ngx-plus&#x27;;
+
+readonly save = ngxMutation({
+  target: (order: Order) =&gt; order.id,
+  request: order =&gt; this.api.update(order),
+});</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>送信</strong
+                    ><span>execute(order) で、この注文 ID に対する書き込みが始まります。</span>
+                  </li>
+                  <li>
+                    <strong>もう一度押す</strong
+                    ><span>同じ注文の保存中なので、2度目の書き込みはスキップされます。</span>
+                  </li>
+                  <li>
+                    <strong>保存確定</strong
+                    ><span
+                      >注文の書き込みが1回で確定しました。一覧の再取得を設定している場合、その結果は別に確認できます。</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                注文の保存が成功しても、直後の一覧更新が失敗することがあります。書き込みと再取得の結果を別々に受け取れるので、復旧に必要な操作だけを再実行できます。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>target / execute(input)</code></dt>
+                  <dd>
+                    order.id
+                    などから対象を識別するキーを作ります。既定の設定では、同じ対象を保存中にもう一度実行しても、2回目の書き込みはスキップされます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>result</code></dt>
+                  <dd>
+                    実行結果の Promise を待ち、kind
+                    で分岐します。書き込みが確定した時点でも、一覧はまだ更新中のことがあります。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>whenSynced() / retrySync()</code></dt>
+                  <dd>
+                    書き込みに続く再取得を待つか、失敗した再取得をやり直します。retrySync()
+                    が書き込みを再送することはありません。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  結果が unknown の場合、注文がすでに保存された可能性があります。recovery()
+                  に結果の照会操作があるか確認します。複数段階の保存で partial が返ったら steps()
+                  を確認し、resume があれば確定済みの処理を引き継いで再開できます。
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>一覧の再取得だけをやり直す</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="一覧の再取得だけをやり直す"
+                ><code>import type { NgxExecution } from &#x27;ngx-plus&#x27;;
+
+// Keep the execution returned by save.execute(order).
+// Pass that same execution to the retry button.
+async function retryOrderList(execution: NgxExecution&lt;Order&gt;) {
+  const write = await execution.result;
+  if (write.kind === &#x27;success&#x27; &amp;&amp; (await execution.whenSynced()).kind === &#x27;failed&#x27;) {
+    return execution.retrySync();
+  }
+}</code></pre>
+              </details>
+              <p class="related-api">関連するAPI <a href="#ngxDraft">ngxDraft →</a></p>
+            </section>
+            <div class="entry-links">
+              <a class="article-language" lang="en" hreflang="en" href="../index.html#ngxMutation"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/mutation.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/mutation-targets.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxDraft" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">編集と保存</p>
+              <h2>ngxDraft</h2>
+              <p class="intro">
+                フォームで編集中の値と保存済みの値を管理します。自動保存の応答を待つ間に加えた変更も残ります。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>order-form.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxDraft のコード例"
+                ><code>import { ngxDraft } from &#x27;ngx-plus&#x27;;
+
+readonly draft = ngxDraft({
+  initial: { note: &#x27;&#x27; },
+  autoSave: true,
+  mutation: { request: value =&gt; this.api.save(value) },
+});</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>Aと入力</strong
+                    ><span
+                      >メモの変更を検知しました。設定した待ち時間が過ぎると保存が始まります。</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Aを送信</strong
+                    ><span>「A」を保存中です。この間も「B」と入力できます。</span>
+                  </li>
+                  <li>
+                    <strong>Aの保存確定</strong
+                    ><span>保存済みの値は「A」になり、編集欄には「B」が残ります。</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                注文メモの自動保存中も、担当者は入力を続けられます。編集中の値と、サーバーが最後に受理した値を別々に保持します。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>initial / mutation</code></dt>
+                  <dd>
+                    フォームの初期値と、送信時点の内容を保存する mutation
+                    を指定します。画面にはドラフトの現在値を表示します。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>autoSave</code></dt>
+                  <dd>
+                    true にすると、最後の編集から既定で500ミリ秒後に保存します。待ち時間は
+                    debounceMs で変更できます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>baseline() / hasChanges()</code></dt>
+                  <dd>
+                    baseline() は確定済みの値です。前回の保存が成功しても、その後に入力があれば
+                    hasChanges() は未保存の変更を示します。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  再取得したデータと編集中の値で同じ項目が変わったら、conflicts()
+                  で対象を確認し、どちらを残すか選べます。メモ「A」の応答を待つ間に「B」と入力しても、その応答で入力が「A」に戻ることはありません。
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>注文メモを編集して保存状態を表示する</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="注文メモを編集して保存状態を表示する"
+                ><code>&lt;label&gt;Order note
+  &lt;input #note [value]=&quot;draft.value()?.note ?? &#x27;&#x27;&quot;
+    (input)=&quot;draft.value.set({ note: note.value })&quot; /&gt;
+&lt;/label&gt;
+&lt;p&gt;{{ draft.saveState().kind }}&lt;/p&gt;</code></pre>
+              </details>
+              <p class="related-api">関連するAPI <a href="#ngxAction">[ngxAction] →</a></p>
+            </section>
+            <div class="entry-links">
+              <a class="article-language" lang="en" hreflang="en" href="../index.html#ngxDraft"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/draft/editor.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/draft-autosave.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxAction" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">編集と保存</p>
+              <h2>[ngxAction]</h2>
+              <p class="intro">
+                ボタンに非同期処理を結び付けます。押したボタンだけが、その操作の書き込みが終わるまで実行中になります。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">&lt;&gt;</b>order-form.html</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxAction のコード例"
+                ><code>&lt;!-- Import NgxAction in the standalone component. --&gt;
+&lt;button type=&quot;button&quot; [ngxAction]=&quot;draft.save&quot;&gt;
+  Save order
+&lt;/button&gt;</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus/actions</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>クリック</strong
+                    ><span>draft.save を呼び、ボタンに aria-busy を設定します。</span>
+                  </li>
+                  <li>
+                    <strong>実行中</strong
+                    ><span>同じボタンをもう一度押しても、追加の処理は始まりません。</span>
+                  </li>
+                  <li>
+                    <strong>完了</strong
+                    ><span
+                      >書き込みが終わるとボタンは元に戻ります。一覧の再取得は続けられます。</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                注文の保存ボタンに、そのボタンから始まる処理を結び付けます。同じ画面で別の通信が走っていても、押したボタンの進行状況を表示できます。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>NgxAction</code></dt>
+                  <dd>
+                    standalone ディレクティブをコンポーネントの imports
+                    に追加し、type=&quot;button&quot; のボタンに指定します。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>[ngxAction]</code></dt>
+                  <dd>
+                    draft.save のような関数か、action と input を組み合わせて渡します。処理からは
+                    Promise、Observable、または result の Promise を持つ実行オブジェクトを返します。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>aria-busy / pending()</code></dt>
+                  <dd>
+                    aria-busy を使ってボタンの見た目を切り替えられます。ディレクティブの pending()
+                    でも状態を読めます。実行中に同じボタンを押しても処理は増えません。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  例外や Promise の失敗時は実行中の表示が解除され、Angular の ErrorHandler
+                  に通知されます。mutation
+                  を渡した場合、ボタンが待つのは書き込みの結果までです。その後の再取得は一覧側に表示できます。
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>押したボタンに「保存中」を表示する</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="押したボタンに「保存中」を表示する"
+                ><code>&lt;button type=&quot;button&quot; [ngxAction]=&quot;draft.save&quot; #saveButton=&quot;ngxAction&quot;&gt;
+  {{ saveButton.pending() ? &#x27;Saving…&#x27; : &#x27;Save order&#x27; }}
+&lt;/button&gt;</code></pre>
+              </details>
+              <p class="related-api">関連するAPI <a href="#ngxMutation">ngxMutation →</a></p>
+            </section>
+            <div class="entry-links">
+              <a class="article-language" lang="en" hreflang="en" href="../index.html#ngxAction"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/ngx-action.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/action-button.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxListReturn" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">ナビゲーション</p>
+              <h2>ngxListReturn</h2>
+              <p class="intro">
+                詳細画面から戻ると、元の一覧で使った行のボタンにフォーカスします。詳細を直接開いた場合は指定の一覧へ移動します。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>order-detail.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxListReturn のコード例"
+                ><code>import { ngxListReturn } from &#x27;ngx-plus/router&#x27;;
+
+readonly list = ngxListReturn({
+  scope: this.shop,
+  fallback: &#x27;/orders&#x27;,
+});
+
+// In the detail template: (click)=&quot;list.back()&quot;</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus/router</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>詳細を開く</strong
+                    ><span
+                      >一覧から詳細へ移る際に、list.from(id, action) の結果を Router の info
+                      に渡します。</span
+                    >
+                  </li>
+                  <li>
+                    <strong>一覧に戻る</strong
+                    ><span>詳細画面で back() を呼び、元の一覧の履歴に戻ります。</span>
+                  </li>
+                  <li>
+                    <strong>フォーカスを復元</strong
+                    ><span
+                      >描画後、元の行の操作要素にフォーカスします。行が消えていれば、近くの行や見出しに移ります。</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                キーボードで一覧の途中から注文詳細を開いた人が、戻った後に同じ行から作業を続けられるようにします。一覧が描画し直されても元の操作にフォーカスを戻せます。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>rows / target / heading</code></dt>
+                  <dd>
+                    一覧側で表示順の一意な行キーと、行の操作要素・一覧見出しを返す関数を指定します。読み込み中の
+                    rows は undefined を返します。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>from(key, action)</code></dt>
+                  <dd>
+                    詳細を開くときに、この戻り値を Angular Router のナビゲーション情報 info
+                    に渡します。店舗単位の一覧なら、両画面に同じ scope を指定します。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>back() / fallback</code></dt>
+                  <dd>
+                    詳細側で back()
+                    を呼びます。ブックマークなどから直接開いて元の一覧履歴がない場合は、fallback
+                    に指定した URL へ移動します。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  戻るまでに注文が削除されたら、描画後に近くの行か一覧見出しにフォーカスします。仮想スクロールでは
+                  reveal を使い、対象行を描画してからフォーカスできます。
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>一覧から行キーと操作名を渡す</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="一覧から行キーと操作名を渡す"
+                ><code>&lt;!-- list is the list-side handle with rows, target and heading. --&gt;
+&lt;h1 tabindex=&quot;-1&quot;&gt;Orders&lt;/h1&gt;
+@for (order of orders.value() ?? []; track order.id) {
+  &lt;a [id]=&quot;&#x27;edit-&#x27; + order.id&quot; [routerLink]=&quot;[&#x27;/orders&#x27;, order.id]&quot;
+    [info]=&quot;list.from(order.id, &#x27;edit&#x27;)&quot;&gt;Edit order {{ order.id }}&lt;/a&gt;
+}</code></pre>
+              </details>
+              <p class="related-api">
+                関連するAPI <a href="#ngxInfiniteQuery">ngxInfiniteQuery →</a>
+              </p>
+            </section>
+            <div class="entry-links">
+              <a class="article-language" lang="en" hreflang="en" href="../index.html#ngxListReturn"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/router/ngx-list-return.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/list-return.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="provideNgxReauth" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">認証</p>
+              <h2>provideNgxReauth</h2>
+              <p class="intro">
+                既存の認証アダプターを接続し、どの API の URL を保護するか設定します。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>app.config.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="provideNgxReauth のコード例"
+                ><code>import { provideNgxReauth } from &#x27;ngx-plus/auth&#x27;;
+
+// Inside the application providers array
+provideNgxReauth(() =&gt; ({
+  adapter: inject(SessionAdapter),
+  protectedApi: [{ origin: apiOrigin, pathPrefix: &#x27;/orders&#x27; }],
+}));</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus/auth</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>設定</strong
+                    ><span>アダプターと、保護するオリジン・パスを登録します。</span>
+                  </li>
+                  <li>
+                    <strong>期限切れ</strong
+                    ><span
+                      >保護対象のリクエストで期限切れを検知し、アダプターに更新を依頼します。</span
+                    >
+                  </li>
+                  <li>
+                    <strong>認証情報を更新</strong
+                    ><span
+                      >同じセッションで同時に期限切れになったリクエストは、1回の更新を共有します。</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                認証 SDK と ngx-plus
+                をアプリ側で接続します。複数の注文リクエストが同時に期限切れになっても、同じセッションでは1回の更新を共有します。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>adapter</code></dt>
+                  <dd>
+                    セッションのシグナルと refresh、signIn
+                    を渡します。認証情報の保存やログイン画面への遷移は、既存の認証 SDK
+                    が担当します。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>protectedApi</code></dt>
+                  <dd>
+                    このアダプターを使う API のオリジンとパスの接頭辞を指定します。該当 API を呼ぶ
+                    HttpClient に ngxReauthInterceptor を登録します。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>timeoutMs / isExpired</code></dt>
+                  <dd>
+                    更新のタイムアウトは既定で15秒です。保護対象の API が独自の401形式を返す場合は
+                    isExpired で期限切れの判定を指定します。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  一時的に更新できないときは unavailable、ログインし直す必要があるときは
+                  loginRequired を返します。画面側では ngxReauth()
+                  で状態を読み、再試行かログインを案内できます。
+                </p>
+              </aside>
+              <p class="related-api">
+                関連するAPI <a href="#ngxReauthInterceptor">ngxReauthInterceptor →</a>
+              </p>
+            </section>
+            <div class="entry-links">
+              <a
+                class="article-language"
+                lang="en"
+                hreflang="en"
+                href="../index.html#provideNgxReauth"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/write-reauth.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxReauthInterceptor" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">認証</p>
+              <h2>ngxReauthInterceptor</h2>
+              <p class="intro">
+                保護対象のリクエストで認証の期限切れを検知します。条件を満たした読み取りは、認証情報の更新後に1回再送できます。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>app.config.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxReauthInterceptor のコード例"
+                ><code>import { ngxReauthInterceptor } from &#x27;ngx-plus/auth&#x27;;
+
+provideHttpClient(withInterceptors([
+  ngxReauthInterceptor,
+  credentialsInterceptor,
+  ngxReauthInterceptor.beforeSend,
+]));</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus/auth</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>GET</strong
+                    ><span
+                      >認証情報を設定するインターセプターが、リクエストに認証情報を付けます。</span
+                    >
+                  </li>
+                  <li>
+                    <strong>401</strong
+                    ><span>期限切れを示す応答を受け、認証情報を更新します。</span>
+                  </li>
+                  <li>
+                    <strong>再送</strong
+                    ><span>更新後の認証情報で、保護対象の読み取りを1回再送します。</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                注文一覧の取得中に認証情報の期限が切れたとき、更新後に読み取りを再開します。保護対象の
+                API を呼ぶ HttpClient に登録します。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>withInterceptors</code></dt>
+                  <dd>
+                    認証情報を付けるアプリ側のインターセプターより前に登録します。再送時に更新後の認証情報を付け直せます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>beforeSend</code></dt>
+                  <dd>
+                    認証情報を非同期に取得する場合は、最後に ngxReauthInterceptor.beforeSend
+                    を置きます。送信直前にセッションを再確認できます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>GET / HEAD</code></dt>
+                  <dd>
+                    保護対象で期限切れと判定した読み取りは、認証情報の更新後に1回再送できます。保護対象外の
+                    URL はそのまま通過します。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  書き込みを再送するには、操作ごとの契約、リクエストでの明示的な許可、再送可能なボディが必要です。注文が受理されたか不明なら、先にサーバー側の結果を照会します。
+                </p>
+              </aside>
+              <p class="related-api">関連するAPI <a href="#ngxReauth">ngxReauth →</a></p>
+            </section>
+            <div class="entry-links">
+              <a
+                class="article-language"
+                lang="en"
+                hreflang="en"
+                href="../index.html#ngxReauthInterceptor"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/write-reauth.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxReauth" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">認証</p>
+              <h2>ngxReauth</h2>
+              <p class="intro">
+                コンポーネントから認証状態を読み取ります。再ログインが必要なときは、画面からサインインを開始できます。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>session-panel.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxReauth のコード例"
+                ><code>import { ngxReauth } from &#x27;ngx-plus/auth&#x27;;
+
+readonly auth = ngxReauth();
+
+signIn() {
+  return this.auth.signIn();
+}</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus/auth</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>状態を確認</strong
+                    ><span>プロバイダーを登録したインジェクターで auth.state() を読みます。</span>
+                  </li>
+                  <li>
+                    <strong>ログインが必要</strong
+                    ><span>期限が切れ、利用者によるログインが必要になりました。</span>
+                  </li>
+                  <li>
+                    <strong>サインイン</strong
+                    ><span>signIn() でアプリ側の認証アダプターを呼び出します。</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                セッション通知に認証状態を表示します。一時的な障害なら更新の再試行、ログインが必要ならサインインボタンを表示できます。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>state()</code></dt>
+                  <dd>
+                    provideNgxReauth を登録したインジェクションコンテキストで作成します。状態は
+                    idle、refreshing、unavailable、loginRequired、signingIn のいずれかです。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>retryRefresh() / signIn()</code></dt>
+                  <dd>
+                    一時的な失敗なら retryRefresh()
+                    で更新を再試行します。対話的なログインが必要な場合は、ボタン操作から signIn()
+                    を呼びます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>context()</code></dt>
+                  <dd>
+                    セッションにひも付く HTTP
+                    リクエスト用のコンテキストを作ります。非同期処理を挟んでも、どのセッションで始めたリクエストかを追跡できます。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  アカウントを切り替えたら、新しいセッションで取得を始めます。切り替え前の保護対象リクエストの結果が、新しい利用者の画面に混ざることを防げます。
+                </p>
+              </aside>
+              <p class="related-api">
+                関連するAPI <a href="#provideNgxReauth">provideNgxReauth →</a>
+              </p>
+            </section>
+            <div class="entry-links">
+              <a class="article-language" lang="en" hreflang="en" href="../index.html#ngxReauth"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/write-reauth.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="provideNgxPlus" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">設定</p>
+              <h2>provideNgxPlus</h2>
+              <p class="intro">
+                Angular
+                のインジェクター単位で共通の設定を登録します。スケジューラーを設定すると、クエリが同時に行う通信の数を制限できます。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">TS</b>app.config.ts</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="provideNgxPlus のコード例"
+                ><code>import { provideNgxPlus } from &#x27;ngx-plus&#x27;;
+
+provideNgxPlus({
+  queryScheduling: { maxConcurrent: 2 },
+});</code></pre>
+                <div class="code-foot"><span>インポート元</span><code>ngx-plus</code></div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>設定</strong
+                    ><span>同時に2件まで通信できるスケジューラーを登録します。</span>
+                  </li>
+                  <li>
+                    <strong>順番待ち</strong
+                    ><span>2件が通信している間、3件目の読み取りは待機します。</span>
+                  </li>
+                  <li>
+                    <strong>通信開始</strong
+                    ><span>先行する通信が1件終わり、次の読み取りを開始できます。</span>
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                アプリ全体や特定のルートで、一覧取得の既定値をそろえたいときに登録します。コンポーネント内だけで使うクエリやドラフトは、個別に作成できます。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>queryDefaults</code></dt>
+                  <dd>
+                    staleTime、gcTime、maxInactiveEntries
+                    などを指定します。結果を新鮮とみなす期間と、使われなくなった結果の保持期間・件数を設定できます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>queryScheduling.maxConcurrent</code></dt>
+                  <dd>
+                    このスケジューラーが同時に実行する ngxQuery
+                    の通信数を制限します。上限が2なら、3件目は先行する通信が終わるまで待ちます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>cacheScope / session</code></dt>
+                  <dd>
+                    独立した共有キャッシュが必要なインジェクターで cacheScope に
+                    &#x27;isolated&#x27; を指定します。session は利用者とログイン世代を識別します。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  検索条件が切り替わった場合、待機中の読み取りは通信を始める前にキャンセルできます。順番待ちの間に同じ読み取りをもう一度開始する必要はありません。
+                </p>
+              </aside>
+              <p class="related-api">関連するAPI <a href="#ngxQuery">ngxQuery →</a></p>
+            </section>
+            <div class="entry-links">
+              <a
+                class="article-language"
+                lang="en"
+                hreflang="en"
+                href="../index.html#provideNgxPlus"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/config/provide-ngx-plus.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/test/query-scheduling.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+          <article class="api-entry" id="ngxTemplateImports" tabindex="-1">
+            <div class="entry-heading">
+              <p class="kicker">設定</p>
+              <h2>ngxTemplateImports</h2>
+              <p class="intro">
+                コンパイラー側で適用範囲を決めると、Angular テンプレートから定数や standalone
+                のコンポーネントなどを参照できます。
+              </p>
+            </div>
+            <div class="workbench">
+              <section class="code-panel" aria-label="コード例">
+                <div class="panel-head">
+                  <span class="file"><b aria-hidden="true">JS</b>template-imports.config.mjs</span
+                  ><button type="button" class="copy" hidden>コピー</button>
+                </div>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="ngxTemplateImports のコード例"
+                ><code>import { ngxTemplateImports } from &#x27;@ngx-plus-internal/template-constants&#x27;;
+
+export default ngxTemplateImports({
+  constants: {
+    features: [{
+      templates: &#x27;orders/**/*.html&#x27;,
+      constants: &#x27;orders/*.constants.ts&#x27;,
+    }],
+  },
+});</code></pre>
+                <div class="code-foot">
+                  <span>インポート元</span><code>@ngx-plus-internal/template-constants</code>
+                </div>
+              </section>
+              <section class="preview">
+                <div class="panel-head">
+                  <h3><i class="pulse-icon" aria-hidden="true">∿</i> 動作を試す</h3>
+                </div>
+                <ol class="steps">
+                  <li>
+                    <strong>設定</strong
+                    ><span>この機能で使うテンプレートと定数ファイルの範囲を指定します。</span>
+                  </li>
+                  <li>
+                    <strong>名前を解決</strong
+                    ><span>コンパイラーが各テンプレートから参照できる名前を照合します。</span>
+                  </li>
+                  <li>
+                    <strong>テンプレートで使用</strong
+                    ><span
+                      >注文テンプレートで定数を直接参照できます。同名の候補が複数あれば診断が表示されます。</span
+                    >
+                  </li>
+                </ol>
+              </section>
+            </div>
+            <section class="api-guide">
+              <h3>使いどころ</h3>
+              <p>
+                注文画面で使う定数や standalone
+                コンポーネントなどを、機能ごとにまとめて設定します。対象のテンプレートでは、定数をコンポーネントのプロパティに書き写さずに参照できます。
+              </p>
+              <h3>設定と戻り値</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>constants.features</code></dt>
+                  <dd>
+                    テンプレートの glob と、そこから参照する定数ファイルの glob
+                    を組にします。共有ファイルや別名も設定できます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>standalone.features</code></dt>
+                  <dd>
+                    対象のテンプレートと、そこに公開する standalone
+                    のインポートを設定します。コンポーネント、ディレクティブ、パイプの照合はビルド時に行われます。
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>ngxTemplateImports(config)</code></dt>
+                  <dd>
+                    constants と standalone
+                    の少なくとも一方を指定します。ヘルパーが返す設定をコンパイラー連携で使用します。
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>この場面での注意点</h3>
+                <p>
+                  同じ名前のインポートが複数見つかったら、適用範囲を絞るか別名を付けます。テンプレートのローカル変数やコンポーネントのメンバーは従来どおり参照できます。下の設定例では、両方のチェックを外したときのエラーも確認できます。
+                </p>
+              </aside>
+            </section>
+            <form class="config-demo" hidden>
+              <h3>設定を試す</h3>
+              <p>
+                項目を選んで
+                <code>ngxTemplateImports()</code
+                >に渡すと、戻り値またはエラーをこの画面で確認できます。
+              </p>
+              <label><input type="checkbox" name="constants" checked /> 定数</label>
+              <label><input type="checkbox" name="standalone" /> standalone のインポート</label>
+              <button class="primary" type="submit">設定を確認</button>
+              <output aria-live="polite"></output>
+            </form>
+            <div class="entry-links">
+              <a
+                class="article-language"
+                lang="en"
+                hreflang="en"
+                href="../index.html#ngxTemplateImports"
+                >English</a
+              ><small>リポジトリへのアクセス権が必要です</small>
+              <a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/template-imports/ngx-template-imports.ts"
+                >実装を見る ↗</a
+              ><a
+                href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/template-imports/compile-template-constants.test.mjs"
+                >動作テスト ↗</a
+              >
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <span>ngx-plus</span> <a href="./index.html">APIリファレンス</a>
+      <a href="./design-system.html">デザインシステム</a>
+    </footer>
+    <template id="walkthrough">
+      <div class="player">
+        <div class="step-map" role="group" aria-label="ステップを選ぶ"></div>
+        <div role="status" aria-atomic="true">
+          <div class="player-top">
+            <span class="status">準備完了</span><span class="step-counter"></span>
+          </div>
+          <p class="state-message"></p>
+          <dl class="query-signals" hidden>
+            <dt>orders.value()</dt>
+            <dd class="trace-value"></dd>
+            <dt>リクエスト数</dt>
+            <dd class="trace-count"></dd>
+          </dl>
+        </div>
+        <div class="player-foot">
+          <button type="button" class="primary">動作を試す <span aria-hidden="true">→</span></button
+          ><button type="button" class="play-steps">連続再生</button
+          ><span class="mini">模擬ステップ</span>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

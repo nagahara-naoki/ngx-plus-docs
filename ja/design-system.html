@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#261530" />
+    <link rel="alternate" hreflang="en" href="../design-system.html" />
+    <title>デザインシステム · ngx-plus</title>
+    <link rel="stylesheet" href="../assets/reference/tokens.css" />
+    <link rel="stylesheet" href="../assets/reference/site.css" />
+    <script defer src="../assets/reference/atlas.js"></script>
+    <script defer src="../assets/reference/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">本文へ移動</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="./index.html" aria-label="ngx-plus ドキュメント"
+          ><img src="../assets/ngx-plus-logo.png" alt="ngx-plus" width="116" height="38" /></a
+        ><span class="brand-divider"></span><span class="docs-label">ドキュメント</span>
+        <nav aria-label="サイト">
+          <a href="./index.html" aria-label="APIリファレンス"
+            ><span class="full-label">APIリファレンス</span
+            ><span class="short-label">API一覧</span></a
+          ><a href="./design-system.html" aria-current="page" aria-label="デザインシステム"
+            ><span class="full-label">デザインシステム</span
+            ><span class="short-label">デザイン</span></a
+          ><a class="language-link" lang="en" hreflang="en" href="../design-system.html">English</a
+          ><a class="gh" href="https://github.com/nagahara-naoki/ngx-plus"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <button type="button" class="browse" aria-expanded="false" aria-controls="side-panel">
+          目次を開く <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div id="side-panel">
+          <p class="side-title">デザインシステム</p>
+          <nav aria-label="デザインの基本">
+            <section class="nav-group">
+              <h3>デザインの基本</h3>
+              <ul>
+                <li><a href="#color">配色</a></li>
+                <li><a href="#type">書体</a></li>
+                <li><a href="#layout">余白とレイアウト</a></li>
+              </ul>
+            </section>
+            <section class="nav-group">
+              <h3>操作パターン</h3>
+              <ul>
+                <li><a href="#components">コンポーネントと状態</a></li>
+                <li><a href="#authoring">コード例の書き方</a></li>
+              </ul>
+            </section>
+          </nav>
+        </div>
+      </aside>
+      <main id="content">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="hero-meta"><span></span>ドキュメントのデザイン</p>
+            <h1>デザインシステム</h1>
+            <p>
+              ngx-plus
+              のリファレンスで使う配色、書体、レイアウト、操作パターンを実例で確認できます。
+            </p>
+          </div>
+          <canvas class="atlas" width="500" height="260" aria-hidden="true"></canvas>
+        </header>
+        <div class="system-body">
+          <section class="foundation" id="color">
+            <p class="kicker">デザインの基本</p>
+            <h2>配色</h2>
+            <p>
+              本文には暗いプラム色、背景には温かみのある白を使います。選択した API
+              と主な操作はベリー色で示します。
+            </p>
+            <ul class="swatches">
+              <li>
+                <div class="chip-color" style="--sample: #211c29"></div>
+                <div class="swatch-copy">
+                  <strong>本文色</strong><code>#211C29</code><small>見出しと本文</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #942354"></div>
+                <div class="swatch-copy">
+                  <strong>アクセント</strong><code>#942354</code><small>リンクと主な操作</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #faecf3"></div>
+                <div class="swatch-copy">
+                  <strong>選択色</strong><code>#FAECF3</code><small>選択中の API</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #fbfafc"></div>
+                <div class="swatch-copy">
+                  <strong>背景色</strong><code>#FBFAFC</code><small>ページの背景</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #e1dde4"></div>
+                <div class="swatch-copy">
+                  <strong>境界線</strong><code>#E1DDE4</code><small>グループの境界と区切り</small>
+                </div>
+              </li>
+              <li>
+                <div class="chip-color" style="--sample: #211b29"></div>
+                <div class="swatch-copy">
+                  <strong>コード背景色</strong><code>#211B29</code><small>コードパネルの背景</small>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="foundation" id="type">
+            <h2>書体</h2>
+            <p>
+              欧文の本文とナビゲーションには
+              Inter、日本語には端末のゴシック体を使います。コードやファイルパスは等幅の Geist Mono
+              で表示します。
+            </p>
+            <div class="specimen">
+              <div>
+                <span>大見出し · 56〜64 px</span
+                ><strong class="type-display">APIリファレンス</strong>
+              </div>
+              <div>
+                <span>見出し · 32〜40 px</span
+                ><strong class="type-heading">サーバーからデータを取得する</strong>
+              </div>
+              <div>
+                <span>コード · Geist Mono · 13 px</span
+                ><code>readonly orders = ngxQuery(&#123; … &#125;);</code>
+              </div>
+            </div>
+          </section>
+          <section class="foundation" id="layout">
+            <h2>余白とレイアウト</h2>
+            <p>
+              関連する要素の間は4 px、ボタンなどの内側は12〜16 px、パネル間は24
+              px、セクション間は32〜48 pxを基準にします。
+            </p>
+            <div class="space-scale">
+              <div><i style="width: 4px"></i><code>4 px</code></div>
+              <div><i style="width: 8px"></i><code>8 px</code></div>
+              <div><i style="width: 12px"></i><code>12 px</code></div>
+              <div><i style="width: 16px"></i><code>16 px</code></div>
+              <div><i style="width: 24px"></i><code>24 px</code></div>
+              <div><i style="width: 32px"></i><code>32 px</code></div>
+              <div><i style="width: 48px"></i><code>48 px</code></div>
+            </div>
+            <p>
+              デスクトップではサイドバーから項目を選べます。幅760
+              px以下では本文上部のボタンで一覧を開きます。長いコードはパネル内を横にスクロールして読めます。
+            </p>
+          </section>
+          <section class="foundation" id="components">
+            <p class="kicker">操作パターン</p>
+            <h2>コンポーネントと状態</h2>
+            <p>
+              コードと動作例を並べ、各状態は文字でも示します。別のステップに進んでも同じ位置でボタンを押せるようにします。
+            </p>
+            <p>
+              「連続再生」で動作例を通して見られます。各ステップを押すと、その状態を直接確認できます。端末の設定で動きを減らした場合は状態を即座に切り替えます。
+            </p>
+            <div class="sample-controls">
+              <button type="button" class="primary sample-run" hidden>
+                動作を試す <span aria-hidden="true">→</span></button
+              ><span class="status" role="status">準備完了</span>
+            </div>
+            <p>
+              選択中の API は行の背景色、左端の印、
+              <code>aria-current</code
+              >で示します。キーボード操作ではフォーカスの輪郭を表示します。コピーに成功すると結果を表示し、クリップボードが使えないときはコードを選択して手動コピーを案内します。
+            </p>
+          </section>
+          <section class="foundation" id="authoring">
+            <h2>コード例の書き方</h2>
+            <ol class="author-list">
+              <li>
+                <strong>用途を書く。</strong>
+                開発者がどんな場面で何を実現できるかを、1〜2文で説明します。
+              </li>
+              <li>
+                <strong>インポートを示す。</strong>
+                公開名とパッケージのパスを明記し、コンポーネントや設定ファイルの短い例を載せます。
+              </li>
+              <li>
+                <strong>画面で確かめられる結果を書く。</strong>
+                模擬ステップにはその旨を記載し、対応する実装とテストへのリンクを添えます。
+              </li>
+            </ol>
+            <a class="text-link" href="./index.html#ngxQuery">ngxQuery のコードと動作例を見る →</a>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <span>ngx-plus</span> <a href="./index.html">APIリファレンス</a>
+      <a href="./design-system.html">デザインシステム</a>
+    </footer>
+  </body>
+</html>

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#261530" />
+    <link rel="alternate" hreflang="ja" href="./ja/index.html" />
     <title>API reference · ngx-plus</title>
     <link rel="stylesheet" href="./assets/reference/tokens.css" />
     <link rel="stylesheet" href="./assets/reference/site.css" />
@@ -21,6 +22,7 @@
         <nav aria-label="Site">
           <a href="./index.html" aria-current="page">API reference</a
           ><a href="./design-system.html">Design system</a
+          ><a class="language-link" lang="ja" hreflang="ja" href="./ja/index.html">日本語</a
           ><a class="gh" href="https://github.com/nagahara-naoki/ngx-plus"
             >GitHub <span aria-hidden="true">↗</span></a
           >
@@ -155,6 +157,7 @@
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxQuery"
                 ><code>import { ngxQuery } from &#x27;ngx-plus&#x27;;
@@ -191,7 +194,68 @@ readonly orders = ngxQuery({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                An orders screen has two different waits. Show a skeleton on its first visit and a
+                small refresh indicator when it already has orders to display.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>request</code></dt>
+                  <dd>
+                    Return a Promise or Observable from your order service. When using fetch, pass
+                    the supplied AbortSignal to the request so cancellation reaches the transport.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>value() / status()</code></dt>
+                  <dd>
+                    Read both signals from the template. The first value is undefined. During
+                    refreshing, value() still holds the confirmed list for this selection.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>reload() / refreshError()</code></dt>
+                  <dd>
+                    Start a fresh read after an operator presses Refresh. If it fails, keep
+                    rendering the previous list and offer another attempt beside it.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  A failed first read appears in error(). A failed refresh after a confirmed
+                  response appears in refreshError(). Give the two cases separate messages so a
+                  temporary refresh failure never looks like an empty order book.
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>Keep the order list visible during refresh</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="Keep the order list visible during refresh"
+                ><code>@if (orders.isInitialLoading()) {
+  &lt;p&gt;Loading orders…&lt;/p&gt;
+}
+@for (order of orders.value() ?? []; track order.id) {
+  &lt;p&gt;Order {{ order.id }}&lt;/p&gt;
+}
+@if (orders.refreshError()) {
+  &lt;button type=&quot;button&quot; (click)=&quot;orders.reload()&quot;&gt;Retry refresh&lt;/button&gt;
+}</code></pre>
+              </details>
+              <p class="related-api">
+                Related API <a href="#ngxInfiniteQuery">ngxInfiniteQuery →</a>
+              </p>
+            </section>
             <div class="entry-links">
+              <a class="article-language" lang="ja" hreflang="ja" href="./ja/index.html#ngxQuery"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/query/ngx-query.ts"
                 >Implementation ↗</a
@@ -216,6 +280,7 @@ readonly orders = ngxQuery({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxInfiniteQuery"
                 ><code>import { ngxInfiniteQuery } from &#x27;ngx-plus/query&#x27;;
@@ -250,7 +315,54 @@ readonly feed = ngxInfiniteQuery({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                Use a cursor when “Load more” should append to a feed. The component can keep the
+                earlier pages on screen while a later request is pending.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>initialPageParam / request</code></dt>
+                  <dd>
+                    Supply the starting cursor and a callback receiving the selected params, the
+                    cursor and an AbortSignal in the request context.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>getNextPageParam</code></dt>
+                  <dd>
+                    Read the next cursor from the accepted response. Return null or undefined at the
+                    end. Use hasNextPage() to decide whether to show Load more.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>pages() / maxPages</code></dt>
+                  <dd>
+                    Read accepted pages in order. Set maxPages to bound the list in memory. A
+                    successful append removes the oldest excess page.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  If the next page fails, show the error below the existing rows. Calling
+                  fetchNextPage() retries the failed cursor. Two calls made while that page is
+                  pending share the same request.
+                </p>
+              </aside>
+              <p class="related-api">Related API <a href="#ngxQuery">ngxQuery →</a></p>
+            </section>
             <div class="entry-links">
+              <a
+                class="article-language"
+                lang="ja"
+                hreflang="ja"
+                href="./ja/index.html#ngxInfiniteQuery"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/query/ngx-infinite-query.ts"
                 >Implementation ↗</a
@@ -276,6 +388,7 @@ readonly feed = ngxInfiniteQuery({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxMutation"
                 ><code>import { ngxMutation } from &#x27;ngx-plus&#x27;;
@@ -309,7 +422,68 @@ readonly save = ngxMutation({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                An order can reach the server even when refreshing the order list fails. Track the
+                write and its dependent reads separately so the recovery button repeats the right
+                operation.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>target / execute(input)</code></dt>
+                  <dd>
+                    Derive a stable key from the input, such as order.id. The default policy skips a
+                    second execution for a target with a write in flight.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>result</code></dt>
+                  <dd>
+                    Await the execution’s result and branch on kind. A confirmed write may still
+                    have a pending list refresh.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>whenSynced() / retrySync()</code></dt>
+                  <dd>
+                    Await dependent reads or retry the ones that failed. A synchronization retry
+                    issues zero writes.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  If result.kind is unknown, the server may already have saved the order. Inspect
+                  recovery() for an outcome check. For a partial workflow, inspect steps() and use a
+                  supplied resume action to reuse confirmed receipts.
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>Retry only the failed list refresh</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="Retry only the failed list refresh"
+                ><code>import type { NgxExecution } from &#x27;ngx-plus&#x27;;
+
+// Keep the execution returned by save.execute(order).
+// Pass that same execution to the retry button.
+async function retryOrderList(execution: NgxExecution&lt;Order&gt;) {
+  const write = await execution.result;
+  if (write.kind === &#x27;success&#x27; &amp;&amp; (await execution.whenSynced()).kind === &#x27;failed&#x27;) {
+    return execution.retrySync();
+  }
+}</code></pre>
+              </details>
+              <p class="related-api">Related API <a href="#ngxDraft">ngxDraft →</a></p>
+            </section>
             <div class="entry-links">
+              <a class="article-language" lang="ja" hreflang="ja" href="./ja/index.html#ngxMutation"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/mutation.ts"
                 >Implementation ↗</a
@@ -335,6 +509,7 @@ readonly save = ngxMutation({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxDraft"
                 ><code>import { ngxDraft } from &#x27;ngx-plus&#x27;;
@@ -366,7 +541,63 @@ readonly draft = ngxDraft({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                An operator can keep typing into an order note while the previous edit is being
+                saved. The editor keeps a working value alongside the last value accepted by the
+                server.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>initial / mutation</code></dt>
+                  <dd>
+                    Supply the initial fields and a mutation to persist the submitted snapshot. Bind
+                    the editor to the draft’s current value.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>autoSave</code></dt>
+                  <dd>
+                    Set true to save after the default 500 ms debounce, or pass an object with
+                    debounceMs to choose the delay.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>baseline() / hasChanges()</code></dt>
+                  <dd>
+                    Compare the current input with the accepted baseline. Use hasChanges() for an
+                    unsaved indicator even after an earlier save succeeds.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  If a background refresh edits the same field, inspect conflicts() before
+                  submitting. Let the operator choose the local or remote value. A successful save
+                  of note A must not overwrite note B entered while A was in flight.
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>Bind the note and show its save state</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="Bind the note and show its save state"
+                ><code>&lt;label&gt;Order note
+  &lt;input #note [value]=&quot;draft.value()?.note ?? &#x27;&#x27;&quot;
+    (input)=&quot;draft.value.set({ note: note.value })&quot; /&gt;
+&lt;/label&gt;
+&lt;p&gt;{{ draft.saveState().kind }}&lt;/p&gt;</code></pre>
+              </details>
+              <p class="related-api">Related API <a href="#ngxAction">[ngxAction] →</a></p>
+            </section>
             <div class="entry-links">
+              <a class="article-language" lang="ja" hreflang="ja" href="./ja/index.html#ngxDraft"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/draft/editor.ts"
                 >Implementation ↗</a
@@ -392,6 +623,7 @@ readonly draft = ngxDraft({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxAction"
                 ><code>&lt;!-- Import NgxAction in the standalone component. --&gt;
@@ -423,7 +655,60 @@ readonly draft = ngxDraft({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                Bind the Save order button to its own operation. Give immediate feedback on click
+                even when the same screen has other requests in flight.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>NgxAction</code></dt>
+                  <dd>
+                    Add the standalone directive to the component’s imports and put the binding on a
+                    button with type=&quot;button&quot;.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>[ngxAction]</code></dt>
+                  <dd>
+                    Pass a function such as draft.save or a binding with action and input. Return a
+                    Promise, an Observable, or an execution with a result promise.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>aria-busy / pending()</code></dt>
+                  <dd>
+                    Style the busy attribute or read pending() from the exported directive.
+                    Additional clicks on the same button are ignored while it is busy.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  A thrown error or rejected promise clears the busy state and reaches Angular’s
+                  ErrorHandler. For a mutation execution the button waits for the write result. Show
+                  subsequent list synchronization beside the list.
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>Show which button is saving</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="Show which button is saving"
+                ><code>&lt;button type=&quot;button&quot; [ngxAction]=&quot;draft.save&quot; #saveButton=&quot;ngxAction&quot;&gt;
+  {{ saveButton.pending() ? &#x27;Saving…&#x27; : &#x27;Save order&#x27; }}
+&lt;/button&gt;</code></pre>
+              </details>
+              <p class="related-api">Related API <a href="#ngxMutation">ngxMutation →</a></p>
+            </section>
             <div class="entry-links">
+              <a class="article-language" lang="ja" hreflang="ja" href="./ja/index.html#ngxAction"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/ngx-action.ts"
                 >Implementation ↗</a
@@ -449,6 +734,7 @@ readonly draft = ngxDraft({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxListReturn"
                 ><code>import { ngxListReturn } from &#x27;ngx-plus/router&#x27;;
@@ -486,7 +772,70 @@ readonly list = ngxListReturn({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                A keyboard user opens an order detail from the middle of a list. Returning should
+                restore the action they used, including when the list has been rendered again.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>rows / target / heading</code></dt>
+                  <dd>
+                    On the list, supply stable unique row keys in display order and functions
+                    returning the action and heading elements. Return undefined for rows while
+                    loading.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>from(key, action)</code></dt>
+                  <dd>
+                    Pass its value as Angular Router navigation info when opening a detail. Supply
+                    the same reactive scope on both routes if orders belong to a shop.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>back() / fallback</code></dt>
+                  <dd>
+                    Call back() on the detail. The fallback URL is the destination for a direct
+                    visit without a matching list entry.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  If the original order was removed, focus moves to a surviving neighbor or the list
+                  heading after render. In a virtual list, use reveal to ask the viewport to render
+                  a row before focusing it.
+                </p>
+              </aside>
+              <details class="recipe">
+                <summary>Pass the order key from the list</summary>
+                <pre
+                  role="region"
+                  tabindex="0"
+                  aria-label="Pass the order key from the list"
+                ><code>&lt;!-- list is the list-side handle with rows, target and heading. --&gt;
+&lt;h1 tabindex=&quot;-1&quot;&gt;Orders&lt;/h1&gt;
+@for (order of orders.value() ?? []; track order.id) {
+  &lt;a [id]=&quot;&#x27;edit-&#x27; + order.id&quot; [routerLink]=&quot;[&#x27;/orders&#x27;, order.id]&quot;
+    [info]=&quot;list.from(order.id, &#x27;edit&#x27;)&quot;&gt;Edit order {{ order.id }}&lt;/a&gt;
+}</code></pre>
+              </details>
+              <p class="related-api">
+                Related API <a href="#ngxInfiniteQuery">ngxInfiniteQuery →</a>
+              </p>
+            </section>
             <div class="entry-links">
+              <a
+                class="article-language"
+                lang="ja"
+                hreflang="ja"
+                href="./ja/index.html#ngxListReturn"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/router/ngx-list-return.ts"
                 >Implementation ↗</a
@@ -511,6 +860,7 @@ readonly list = ngxListReturn({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for provideNgxReauth"
                 ><code>import { provideNgxReauth } from &#x27;ngx-plus/auth&#x27;;
@@ -542,7 +892,56 @@ provideNgxReauth(() =&gt; ({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                Connect the application’s authentication SDK once so concurrent order requests can
+                share a credential renewal.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>adapter</code></dt>
+                  <dd>
+                    Provide a session signal plus refresh and signIn callbacks. The SDK continues to
+                    own credential storage and interactive login.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>protectedApi</code></dt>
+                  <dd>
+                    List the exact API origins and path prefixes that use this adapter. Install
+                    ngxReauthInterceptor on the HttpClient serving those endpoints.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>timeoutMs / isExpired</code></dt>
+                  <dd>
+                    The default renewal timeout is 15 seconds. Supply an expiry classifier when your
+                    protected API uses its own 401 response format.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  Return unavailable for a temporary renewal failure, or loginRequired when the
+                  person needs to sign in. The UI can then offer an appropriate action through
+                  ngxReauth().
+                </p>
+              </aside>
+              <p class="related-api">
+                Related API <a href="#ngxReauthInterceptor">ngxReauthInterceptor →</a>
+              </p>
+            </section>
             <div class="entry-links">
+              <a
+                class="article-language"
+                lang="ja"
+                hreflang="ja"
+                href="./ja/index.html#provideNgxReauth"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
                 >Implementation ↗</a
@@ -568,6 +967,7 @@ provideNgxReauth(() =&gt; ({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxReauthInterceptor"
                 ><code>import { ngxReauthInterceptor } from &#x27;ngx-plus/auth&#x27;;
@@ -598,7 +998,54 @@ provideHttpClient(withInterceptors([
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                Recover an order read that encounters expired credentials. Register the interceptor
+                on the HttpClient that sends requests to your protected API.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>withInterceptors</code></dt>
+                  <dd>
+                    Put ngxReauthInterceptor before the application interceptor that attaches
+                    credentials, so a replay can acquire fresh credentials.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>beforeSend</code></dt>
+                  <dd>
+                    If the credential interceptor waits asynchronously, place
+                    ngxReauthInterceptor.beforeSend last to check the session again before dispatch.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>GET / HEAD</code></dt>
+                  <dd>
+                    A matching expiry response can trigger one renewal and one replay. Unprotected
+                    URLs pass through.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  Write replay requires a matching operation contract, opt-in on that request and a
+                  replayable body. Keep an uncertain order submission in recovery while checking
+                  whether the server accepted it.
+                </p>
+              </aside>
+              <p class="related-api">Related API <a href="#ngxReauth">ngxReauth →</a></p>
+            </section>
             <div class="entry-links">
+              <a
+                class="article-language"
+                lang="ja"
+                hreflang="ja"
+                href="./ja/index.html#ngxReauthInterceptor"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
                 >Implementation ↗</a
@@ -624,6 +1071,7 @@ provideHttpClient(withInterceptors([
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxReauth"
                 ><code>import { ngxReauth } from &#x27;ngx-plus/auth&#x27;;
@@ -655,7 +1103,51 @@ signIn() {
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                Read renewal state from a session banner. Show a retry button after a temporary
+                outage and a sign-in button when the session needs attention.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>state()</code></dt>
+                  <dd>
+                    Observe idle, refreshing, unavailable, loginRequired or signingIn. Create the
+                    handle in an injection context configured with provideNgxReauth.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>retryRefresh() / signIn()</code></dt>
+                  <dd>
+                    Retry renewal after a temporary failure. Call signIn() from an explicit user
+                    action when interactive login is needed.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>context()</code></dt>
+                  <dd>
+                    Create an HTTP request context tied to the accepted session. This lets protected
+                    work keep its session identity across asynchronous boundaries.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  After an account switch, start work in the new session. The previous session’s
+                  protected requests must not update the newly signed-in user’s screen.
+                </p>
+              </aside>
+              <p class="related-api">
+                Related API <a href="#provideNgxReauth">provideNgxReauth →</a>
+              </p>
+            </section>
             <div class="entry-links">
+              <a class="article-language" lang="ja" hreflang="ja" href="./ja/index.html#ngxReauth"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/auth.ts"
                 >Implementation ↗</a
@@ -681,6 +1173,7 @@ signIn() {
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for provideNgxPlus"
                 ><code>import { provideNgxPlus } from &#x27;ngx-plus&#x27;;
@@ -710,7 +1203,54 @@ provideNgxPlus({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                Put shared query policy in the application or route injector. Individual components
+                can still create a local query or draft without setting up a provider.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>queryDefaults</code></dt>
+                  <dd>
+                    Choose defaults such as staleTime, gcTime and maxInactiveEntries. These govern
+                    freshness and how unused query results are retained.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>queryScheduling.maxConcurrent</code></dt>
+                  <dd>
+                    Cap concurrent ngxQuery transports in this scheduler. With a limit of two, the
+                    third read waits for a free slot.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>cacheScope / session</code></dt>
+                  <dd>
+                    Use cacheScope: &#x27;isolated&#x27; at an injector boundary that needs its own
+                    shared cache. The session callback identifies the principal and login
+                    generation.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  A queued read for a selection that has ended can be cancelled before admission.
+                  Waiting in the queue is not a signal to start the same request again.
+                </p>
+              </aside>
+              <p class="related-api">Related API <a href="#ngxQuery">ngxQuery →</a></p>
+            </section>
             <div class="entry-links">
+              <a
+                class="article-language"
+                lang="ja"
+                hreflang="ja"
+                href="./ja/index.html#provideNgxPlus"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/ngx-plus/src/config/provide-ngx-plus.ts"
                 >Implementation ↗</a
@@ -736,6 +1276,7 @@ provideNgxPlus({
                   ><button type="button" class="copy" hidden>Copy</button>
                 </div>
                 <pre
+                  role="region"
                   tabindex="0"
                   aria-label="Code for ngxTemplateImports"
                 ><code>import { ngxTemplateImports } from &#x27;@ngx-plus-internal/template-constants&#x27;;
@@ -775,6 +1316,45 @@ export default ngxTemplateImports({
                 </ol>
               </section>
             </div>
+            <section class="api-guide">
+              <h3>When to use it</h3>
+              <p>
+                Let an order template use exported constants or standalone parts from an explicitly
+                scoped set of files. Set the scope once for the feature.
+              </p>
+              <h3>Options and return values</h3>
+              <dl class="api-contract">
+                <div>
+                  <dt><code>constants.features</code></dt>
+                  <dd>
+                    Pair a template glob with the constant-file glob visible to those templates. A
+                    shared file or an explicit alias can be added to the configuration.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>standalone.features</code></dt>
+                  <dd>
+                    Name the templates and the standalone imports to expose there. The compiler
+                    matches components, directives and pipes at build time.
+                  </dd>
+                </div>
+                <div>
+                  <dt><code>ngxTemplateImports(config)</code></dt>
+                  <dd>
+                    Supply at least one of constants and standalone. The helper returns the
+                    configuration for the compiler integration.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="field-note">
+                <h3>What to watch for</h3>
+                <p>
+                  If two visible imports use the same name, narrow the scope or supply an alias.
+                  Template locals and component members keep their Angular meaning. Try the helper
+                  below to see how an empty configuration is reported.
+                </p>
+              </aside>
+            </section>
             <form class="config-demo" hidden>
               <h3>Try the configuration helper</h3>
               <p>
@@ -787,6 +1367,13 @@ export default ngxTemplateImports({
               <output aria-live="polite"></output>
             </form>
             <div class="entry-links">
+              <a
+                class="article-language"
+                lang="ja"
+                hreflang="ja"
+                href="./ja/index.html#ngxTemplateImports"
+                >日本語</a
+              ><small>Repository access required</small>
               <a
                 href="https://github.com/nagahara-naoki/ngx-plus/blob/main/packages/template-imports/ngx-template-imports.ts"
                 >Implementation ↗</a
@@ -805,6 +1392,7 @@ export default ngxTemplateImports({
     </footer>
     <template id="walkthrough">
       <div class="player">
+        <div class="step-map" role="group" aria-label="Choose a step"></div>
         <div role="status" aria-atomic="true">
           <div class="player-top">
             <span class="status">Ready</span><span class="step-counter"></span>
@@ -820,6 +1408,7 @@ export default ngxTemplateImports({
         <div class="player-foot">
           <button type="button" class="primary">
             Run example <span aria-hidden="true">→</span></button
+          ><button type="button" class="play-steps">Play sequence</button
           ><span class="mini">Simulated steps</span>
         </div>
       </div>

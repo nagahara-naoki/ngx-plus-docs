@@ -33,7 +33,10 @@
     try {
       result.textContent = JSON.stringify(ngxTemplateImports(config), null, 2);
     } catch (error) {
-      result.textContent = error.message;
+      result.textContent =
+        document.documentElement.lang === 'ja'
+          ? '定数か standalone のインポートを1つ以上選んでください。\n' + error.message
+          : error.message;
     }
   });
 })();
