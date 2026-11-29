@@ -1,0 +1,34 @@
+body {
+  margin: 0;
+  padding: 12px;
+  color: var(--ink);
+  font: 15px/1.6 var(--font);
+}
+button,
+a,
+input {
+  font: inherit;
+  border-radius: 6px;
+  padding: 7px 12px;
+}
+button,
+a {
+  display: inline-block;
+  margin: 3px;
+  background: var(--selected);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+pre {
+  padding: 14px;
+  color: var(--code-text);
+  background: var(--code-bg);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
